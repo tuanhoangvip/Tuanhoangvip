@@ -1,0 +1,547 @@
+local ScreenGui = Instance.new("ScreenGui")
+local ImageButton = Instance.new("ImageButton")
+local UICorner = Instance.new("UICorner")
+--=== HỆ THỐNG NHẬP KEY ===--
+local player = game.Players.LocalPlayer
+local gui = Instance.new("ScreenGui", player:WaitForChild("PlayerGui"))
+gui.Name = "KeyCheck"
+
+local frame = Instance.new("Frame", gui)
+frame.Size = UDim2.new(0, 300, 0, 200)
+frame.Position = UDim2.new(0.5, -150, 0.5, -100)
+frame.BackgroundColor3 = Color3.fromRGB(30,30,30)
+
+local title = Instance.new("TextLabel", frame)
+title.Text = "🔑 Nhập key để mở script 🍎"
+title.Size = UDim2.new(1, 0, 0, 40)
+title.BackgroundTransparency = 1
+title.TextColor3 = Color3.fromRGB(255,255,255)
+title.Font = Enum.Font.GothamBold
+title.TextSize = 20
+
+local box = Instance.new("TextBox", frame)
+box.Size = UDim2.new(1, -20, 0, 40)
+box.Position = UDim2.new(0, 10, 0, 50)
+box.PlaceholderText = "Nhập key ở đây..."
+box.Text = ""
+box.TextColor3 = Color3.fromRGB(255,255,255)
+box.BackgroundColor3 = Color3.fromRGB(50,50,50)
+box.Font = Enum.Font.SourceSans
+box.TextSize = 18
+
+local confirm = Instance.new("TextButton", frame)
+confirm.Size = UDim2.new(1, -20, 0, 40)
+confirm.Position = UDim2.new(0, 10, 0, 100)
+confirm.Text = "✅ Xác nhận"
+confirm.BackgroundColor3 = Color3.fromRGB(70,70,70)
+confirm.TextColor3 = Color3.fromRGB(255,255,255)
+confirm.Font = Enum.Font.GothamSemibold
+confirm.TextSize = 18
+
+local getKey = Instance.new("TextButton", frame)
+getKey.Size = UDim2.new(1, -20, 0, 30)
+getKey.Position = UDim2.new(0, 10, 0, 150)
+getKey.Text = "🌐 Get Key"
+getKey.BackgroundColor3 = Color3.fromRGB(90,90,90)
+getKey.TextColor3 = Color3.fromRGB(255,255,255)
+getKey.Font = Enum.Font.GothamSemibold
+getKey.TextSize = 16
+
+-- 🔑 Đây là key bạn đặt:
+local key = "TUANHOANGVIPCODE"  -- key chính
+-- 🔗 Đây là link khi ấn nút “Get Key”
+local keyLink = "https://www.tiktok.com/@b.yt03"  -- đổi link tùy bạn
+
+-- Khi bấm “Get Key” → copy link vào clipboard
+getKey.MouseButton1Click:Connect(function()
+	setclipboard(keyLink)
+	getKey.Text = "✅ Đã copy link!"
+	task.wait(1.5)
+	getKey.Text = "🌐 Get Key"
+end)
+
+-- Khi bấm “Xác nhận” → kiểm tra key
+confirm.MouseButton1Click:Connect(function()
+	if box.Text == key then
+		gui:Destroy()
+		loadMainScript()  -- chạy script chính nếu đúng key
+	else
+		confirm.Text = "❌ Sai key!"
+		task.wait(1)
+		confirm.Text = "✅ Xác nhận"
+	end
+end)
+ScreenGui.Parent = game.CoreGui
+ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+
+ImageButton.Parent = ScreenGui
+ImageButton.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+ImageButton.BorderSizePixel = 0
+ImageButton.Position = UDim2.new(0.10615778, 0, 0.16217947, 0)
+ImageButton.Size = UDim2.new(0, 40, 0, 40)
+ImageButton.Draggable = true
+ImageButton.Image = "http://www.roblox.com/asset/?id=15059956542"
+
+UICorner.CornerRadius = UDim.new(1, 10) 
+UICorner.Parent = ImageButton
+
+ImageButton.MouseButton1Down:Connect(function()
+    game:GetService("VirtualInputManager"):SendKeyEvent(true, Enum.KeyCode.End, false, game)
+end)
+
+local Fluent = loadstring(game:HttpGet("https://github.com/dawid-scripts/Fluent/releases/latest/download/main.lua"))()
+repeat wait() until game:IsLoaded()
+local Window = Fluent:CreateWindow({
+    Title = "Tuấn Hoàng code 🍎v2 update =}",
+    SubTitle = "vip pro💎😍",
+    TabWidth = 157,
+    Size = UDim2.fromOffset(450, 300),
+    Acrylic = true,
+    Theme = "Amethyst",
+    MinimizeKey = Enum.KeyCode.End
+})
+local Tabs = {
+        Main0=Window:AddTab({ Title="một số kênh🤓" }),
+        Main1=Window:AddTab({ Title="grow a gaden 🌱🌴🌵🌲" }),
+        Main2=Window:AddTab({ Title="bran rót,thối não💩" }),
+        Main3=Window:AddTab({ Title="99 đêm🥷" }),
+        Main4=Window:AddTab({ Title="blox fruit🍎" }),
+       Main5=Window:AddTab({ Title="plan vs branrot🌲🐘t" }),
+       Main6=Window:AddTab({ Title="Cộng Đồng Việt Nam🍎" }),
+}
+    Tabs.Main0:AddButton({
+    Title = "FB của tui:)",
+    Description = "oách xà lách vô cùng",
+    Callback = function()
+        setclipboard("https://www.facebook.com/share/17J5Z2SkyG/")
+    end
+})
+
+    Tabs.Main0:AddButton({
+    Title = "discord của hoàng",
+    Description = "làm chơi thui",
+    Callback = function()
+        setclipboard("https://discord.gg/NAZynazC")
+    end
+})
+
+    Tabs.Main0:AddButton({
+    Title = "tiktok",
+    Description = "fl tiktok để biết thêm nhiều script",
+    Callback = function()
+        setclipboard("anhlalonggg1")
+    end
+})
+Tabs.Main1:AddButton({
+    Title="speed hub🌱",
+    Description="script này ngon á đủ chức năng cả😃",
+    Callback=function()
+	  local Settings = {
+  JoinTeam = "Pirates"; -- Pirates/Marines
+  Translator = true; -- true/false
+}
+loadstring(game:HttpGet("https://raw.githubusercontent.com/AhmadV99/Speed-Hub-X/main/Speed%20Hub%20X.lua", true))()
+  end
+})
+
+Tabs.Main1:AddButton({
+    Title="ThundeZ⚡",
+    Description="cái này cũng ngon ",
+    Callback=function()
+	  local Settings = {
+  JoinTeam = "Pirates"; -- Pirates/Marines
+  Translator = true; -- true/false
+}
+loadstring(game:HttpGet("https://raw.githubusercontent.com/ThundeZ/GrowAGardenScript/refs/heads/main/ThunderZHub.lua"))()
+  end
+})
+
+Tabs.Main1:AddButton({
+    Title="Nathub",
+    Description="ổn 😋",
+    Callback=function()
+	  local Settings = {
+  JoinTeam = "Pirates"; -- Pirates/Marines
+  Translator = true; -- true/false
+}
+loadstring(game:HttpGet("https://get.nathub.xyz/loader"))()
+  end
+})
+
+Tabs.Main2:AddButton({
+    Title="VN 🇻🇳🇻🇳🇻🇳",
+    Description="script của ng việt làm 🇻🇳",
+    Callback=function()
+	  local Settings = {
+  JoinTeam = "Pirates"; -- Pirates/Marines
+  Translator = true; -- true/false
+}
+loadstring(game:HttpGet("https://raw.githubusercontent.com/replit8173/VietnamHub/refs/heads/main/VietnamseHub.lua", true))()
+  end
+})
+
+Tabs.Main2:AddButton({
+    Title="chillhub😌",
+    Description="cái này ổn dùng ngon no key",
+    Callback=function()
+	  local Settings = {
+  JoinTeam = "Pirates"; -- Pirates/Marines
+  Translator = true; -- true/false
+}
+loadstring(game:HttpGet("https://raw.githubusercontent.com/tienkhanh1/spicy/main/Chilli.lua"))()
+  end
+})
+
+Tabs.Main2:AddButton({
+    Title="ajjan👨‍💻",
+    Description=" script này điều khiển cả ng chơi luôn mà 😀",
+    Callback=function()
+	  local Settings = {
+  JoinTeam = "Pirates"; -- Pirates/Marines
+  Translator = true; -- true/false
+}
+loadstring(game:HttpGet("https://raw.githubusercontent.com/onliengamerop/Steal-a-brainrot/refs/heads/main/Protected_3771863424757750.lua.txt"))()
+  end
+})
+
+Tabs.Main2:AddButton({
+    Title="Lemon update",
+    Description="",
+    Callback=function()
+	  local Settings = {
+  JoinTeam = "Pirates"; -- Pirates/Marines
+  Translator = true; -- true/false
+}
+loadstring(game:HttpGet("https://pastefy.app/MJw2J4T6/raw"))()
+  end
+})
+
+Tabs.Main2:AddButton({
+    Title="Kurdhub😍",
+    Description="",
+    Callback=function()
+	  local Settings = {
+  JoinTeam = "Pirates"; -- Pirates/Marines
+  Translator = true; -- true/false
+}
+loadstring(game:HttpGet("https://raw.githubusercontent.com/Ninja10908/S4/refs/heads/main/Kurdhub"))()
+  end
+})
+
+Tabs.Main2:AddButton({
+    Title="khngscript hub",
+    Description="duper bram rot",
+    Callback=function()
+	  local Settings = {
+  JoinTeam = "Pirates"; -- Pirates/Marines
+  Translator = true; -- true/false
+}
+loadstring(game:HttpGet("https://raw.githubusercontent.com/BestScript-cmd/Khangdz28/refs/heads/main/KhgScripttt"))()
+  end
+})
+
+Tabs.Main2:AddButton({
+    Title="script tạo seven vip",
+    Description="tạo seven vip",
+    Callback=function()
+	  local Settings = {
+  JoinTeam = "Pirates"; -- Pirates/Marines
+  Translator = true; -- true/false
+}
+loadstring(game:HttpGet("https://raw.githubusercontent.com/JoshzzAlteregooo/FreePrivateServer/refs/heads/main/UniversalFreePrivateServerByJoshzz"))()
+  end
+})
+
+Tabs.Main2:AddButton({
+    Title="ZZZz hub ",
+    Description="cướp tàng hình",
+    Callback=function()
+	  local Settings = {
+  JoinTeam = "Pirates"; -- Pirates/Marines
+  Translator = true; -- true/false
+}
+loadstring(game:HttpGet("https://pastefy.app/DHyT4Zoi/raw"))()
+  end
+})
+
+Tabs.Main3:AddButton({
+    Title="FNdayfam",
+    Description=" Siêu script vừa fam ngày vừa kim cương siêu ngon",
+    Callback=function()
+	  local Settings = {
+  JoinTeam = "Pirates"; -- Pirates/Marines
+  Translator = true; -- true/false
+}
+loadstring(game:HttpGet('https://raw.githubusercontent.com/caomod2077/Script/refs/heads/main/FNDayFarm.lua'))()
+  end
+})
+
+Tabs.Main3:AddButton({
+    Title="thunder",
+    Description="cái này auto đam ngày và kc",
+    Callback=function()
+	  local Settings = {
+  JoinTeam = "Pirates"; -- Pirates/Marines
+  Translator = true; -- true/false
+}
+loadstring(game:HttpGet("https://raw.githubusercontent.com/NAVAAI098/Thunder-Hub/main/Kaitun.lua"))()
+  end
+})
+
+Tabs.Main3:AddButton({
+    Title="combo new😍",
+    Description="no key ngon á full tiếng việt",
+    Callback=function()
+	  local Settings = {
+  JoinTeam = "Pirates"; -- Pirates/Marines
+  Translator = true; -- true/false
+}
+loadstring(game:HttpGet("https://raw.githubusercontent.com/checkurasshole/Trt/refs/heads/main/999NIGH"))()
+  end
+})
+
+Tabs.Main3:AddButton({
+    Title="FoxnameHub",
+    Description="cái này no key mà ngon 😋",
+    Callback=function()
+	  local Settings = {
+  JoinTeam = "Pirates"; -- Pirates/Marines
+  Translator = true; -- true/false
+}
+loadstring(game:HttpGet("https://raw.githubusercontent.com/caomod2077/Script/refs/heads/main/FoxnameHub.lua"))()
+  end
+})
+
+Tabs.Main3:AddButton({
+    Title="H4x",
+    Description="có key ngon lắm😋😋",
+    Callback=function()
+	  local Settings = {
+  JoinTeam = "Pirates"; -- Pirates/Marines
+  Translator = true; -- true/false
+}
+loadstring(game:HttpGet("https://raw.githubusercontent.com/H4xScripts/Loader/refs/heads/main/loader.lua", true))()
+  end
+})
+
+Tabs.Main3:AddButton({
+    Title="NEW script",
+    Description=" key nè (toatsyissexy) có thể sẽ thay đổi",
+    Callback=function()
+	  local Settings = {
+  JoinTeam = "Pirates"; -- Pirates/Marines
+  Translator = true; -- true/false
+}
+loadstring(game:HttpGet("https://raw.githubusercontent.com/nouralddin-abdullah/99-night/refs/heads/main/main-en.lua"))()
+  end
+})
+
+Tabs.Main3:AddButton({
+    Title="auto chơi game",
+    Description=" nokey",
+    Callback=function()
+	  local Settings = {
+  JoinTeam = "Pirates"; -- Pirates/Marines
+  Translator = true; -- true/false
+}
+loadstring(game:HttpGet("https://raw.githubusercontent.com/Rx1m/CpsHub/refs/heads/main/DayFarm%E2%84%A2",true))()
+  end
+})
+
+Tabs.Main3:AddButton({
+    Title="auto đam kim cương",
+    Description=" ngon á nó chỉ tìm sever có kim cương chỉ cần bật",
+    Callback=function()
+	  local Settings = {
+  JoinTeam = "Pirates"; -- Pirates/Marines
+  Translator = true; -- true/false
+}
+getgenv().hop = "old"
+getgenv().reducelag = true
+getgenv().blackscreen = false
+getgenv().AutoFarm = false
+getgenv().autoexecuter = true
+getgenv().WebhookURL = "" --If not used do not write anything
+loadstring(game:HttpGet("https://raw.githubusercontent.com/caomod2077/Script/refs/heads/main/FoxnameFarmdiamond.lua"))()
+  end
+})
+
+Tabs.Main3:AddButton({
+    Title="void",
+    Description="nokey ",
+    Callback=function()
+	  local Settings = {
+  JoinTeam = "Pirates"; -- Pirates/Marines
+  Translator = true; -- true/false
+}
+loadstring(game:HttpGet("https://raw.githubusercontent.com/VapeVoidware/VW-Add/main/nightsintheforest.lua", true))()
+  end
+})
+
+Tabs.Main3:AddButton({
+    Title="cps",
+    Description="._.",
+    Callback=function()
+	  local Settings = {
+  JoinTeam = "Pirates"; -- Pirates/Marines
+  Translator = true; -- true/false
+}
+loadstring(game:HttpGet("https://raw.githubusercontent.com/Rx1m/CpsHub/refs/heads/main/Hub",true))()
+  end
+})
+
+Tabs.Main3:AddButton({
+    Title="bất con mẹ nó tử",
+    Description=" chỉ bất tử no key",
+    Callback=function()
+	  local Settings = {
+  JoinTeam = "Pirates"; -- Pirates/Marines
+  Translator = true; -- true/false
+}
+loadstring(game:HttpGet("https://raw.githubusercontent.com/ProBaconHub/DATABASE/refs/heads/main/99%20Nights%20in%20the%20Forest/Infinite%20Health.lua"))()
+  end
+})
+
+Tabs.Main3:AddButton({
+    Title="auto fam diamon",
+    Description=" đểu hơn bản trên",
+    Callback=function()
+	  local Settings = {
+  JoinTeam = "Pirates"; -- Pirates/Marines
+  Translator = true; -- true/false
+}
+loadstring(game:HttpGet("https://raw.githubusercontent.com/Bubu2k/Rubutv/refs/heads/main/Framkimcuong",true))()
+  end
+})
+
+Tabs.Main3:AddButton({
+    Title="vector",
+    Description="",
+    Callback=function()
+	  local Settings = {
+  JoinTeam = "Pirates"; -- Pirates/Marines
+  Translator = true; -- true/false
+}
+loadstring(game:HttpGet("https://raw.githubusercontent.com/AAwful /Vector_Hub/0/v2"))()
+  end
+})
+
+Tabs.Main3:AddButton({
+    Title=".fam diamon",
+    Description="",
+    Callback=function()
+	  local Settings = {
+  JoinTeam = "Pirates"; -- Pirates/Marines
+  Translator = true; -- true/false
+}
+loadstring(game:HttpGet('https://raw.githubusercontent.com/MQPS7/99-Night-in-the-Forset/refs/heads/main/Gfarm'))()
+  end
+})
+
+Tabs.Main3:AddButton({
+    Title="auto fam kc cps",
+    Description="",
+    Callback=function()
+	  local Settings = {
+  JoinTeam = "Pirates"; -- Pirates/Marines
+  Translator = true; -- true/false
+}
+loadstring(game:HttpGet("https://raw.githubusercontent.com/Rx1m/CpsHub/refs/heads/main/CpsX",true))()
+  end
+})
+
+Tabs.Main3:AddButton({
+    Title="cps hub",
+    Description="",
+    Callback=function()
+	  local Settings = {
+  JoinTeam = "Pirates"; -- Pirates/Marines
+  Translator = true; -- true/false
+}
+loadstring(game:HttpGet("https://raw.githubusercontent.com/Rx1m/CpsHub/refs/heads/main/Hub",true))()
+  end
+})
+
+Tabs.Main4:AddButton({
+    Title="Red😍",
+    Description="ngon nhất hiênh tại r",
+    Callback=function()
+	  local Settings = {
+  JoinTeam = "Pirates"; -- Pirates/Marines
+  Translator = true; -- true/false
+}
+loadstring(game:HttpGet("https://raw.githubusercontent.com/tlredz/Scripts/refs/heads/main/main.luau"))(Settings)
+  end
+})
+
+Tabs.Main4:AddButton({
+    Title="BlueX",
+    Description="cũng đc nà😂",
+    Callback=function()
+	  local Settings = {
+  JoinTeam = "Pirates"; -- Pirates/Marines
+  Translator = true; -- true/false
+}
+loadstring(game:HttpGet("https://raw.githubusercontent.com/Dev-BlueX/BlueX-Hub/refs/heads/main/Main.lua"))()
+  end
+})
+
+Tabs.Main5:AddButton({
+    Title="No Lag",
+    Description="khá ổn đầy đủ🤪",
+    Callback=function()
+	  local Settings = {
+  JoinTeam = "Pirates"; -- Pirates/Marines
+  Translator = true; -- true/false
+}
+loadstring(game:HttpGet("https://raw.githubusercontent.com/NoLag-id/No-Lag-HUB/refs/heads/main/Loader/Main.lua"))()
+  end
+})
+
+Tabs.Main5:AddButton({
+    Title="Silent Hub",
+    Description="key của script:700member1234",
+    Callback=function()
+	  local Settings = {
+  JoinTeam = "Pirates"; -- Pirates/Marines
+  Translator = true; -- true/false
+}
+loadstring(game:HttpGet("https://pastefy.app/2DsuRU5s/raw"))()
+  end
+})
+
+Tabs.Main6:AddButton({
+    Title="Prime Vip👑",
+    Description="treo farm tiền anti kick",
+    Callback=function()
+	  local Settings = {
+  JoinTeam = "Pirates"; -- Pirates/Marines
+  Translator = true; -- true/false
+}
+loadstring(game:HttpGet("https://raw.githubusercontent.com/ducanhhere/afk-fps-tool/main/script.lua"))()
+  end
+})
+
+Tabs.Main6:AddButton({
+    Title="Orbit Hub",
+    Description="script có PvP ,farm boss,anti kick,speed nên để 12-18😘",
+    Callback=function()
+	  local Settings = {
+  JoinTeam = "Pirates"; -- Pirates/Marines
+  Translator = true; -- true/false
+}
+loadstring(game:HttpGet("https://raw.githubusercontent.com/levinh888/Script-Roblox-ver4/refs/heads/main/obfuscated_script-1760612602085.lua.txt"))()
+  end
+})
+
+Tabs.Main6:AddButton({
+    Title="Đông Phan",
+    Description="Script farm boss cực bá nó key nha",
+    Callback=function()
+	  local Settings = {
+  JoinTeam = "Pirates"; -- Pirates/Marines
+  Translator = true; -- true/false
+}
+loadstring(game:HttpGet("https://raw.githubusercontent.com/nghia624-sos/phan/refs/heads/main/frambossutd.lua"))()
+  end
+})
